@@ -16,19 +16,19 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "mastodon-k8s",
-    title: "Mastodon — Production Kubernetes Deployment",
-    description: "Cloud-agnostic Kubernetes deployment of a federated social platform with autoscaling, a fully self-hosted data layer, and GitOps.",
-    longDescription: "A Kubernetes deployment of Mastodon designed to run on any cloud cluster, with autoscaling for web, streaming, and Sidekiq, a self-hosted highly available data layer, and two ArgoCD-synced CI/CD pipelines.",
-    technologies: ["Kubernetes", "GitOps", "CI/CD", "Observability", "High Availability", "Autoscaling"],
+    title: "Mastodon on Kubernetes: Observability & Read-Only AI",
+    description: "My first Kubernetes cluster: a GitOps-managed Mastodon platform with connected metrics, logs, traces, and a read-only AI assistant.",
+    longDescription: "A Mastodon platform built as my first Kubernetes cluster, deployed through Argo CD and exposed through a Cloudflare Tunnel. The project combines a self-hosted data layer, an LGTM observability stack, alerting for the monitoring systems themselves, and a read-only Hermes assistant connected through MCP.",
+    technologies: ["Kubernetes", "Mastodon", "GitOps", "Observability", "Argo CD", "MCP", "AI"],
     features: [
-      "Autoscaling for web, streaming, and Sidekiq on any cloud cluster",
-      "Self-hosted HA data layer: PostgreSQL (CloudNativePG), Redis (Sentinel + HAProxy), Elasticsearch (ECK)",
-      "Spot nodes for the stateless tier, On-Demand nodes for stateful services",
-      "Self-hosted LGTM observability stack plus basic ChatOps",
-      "Separate app and infra GitHub Actions pipelines synced through ArgoCD",
-      "TLS via cert-manager, secrets via Sealed Secrets"
+      "GitOps app-of-apps deployment with ordered sync waves and health checks",
+      "Cloudflare Tunnel ingress, with no public cluster IP or LoadBalancer",
+      "Self-hosted PostgreSQL, separate Redis clusters for queues and cache, and Elasticsearch",
+      "Connected metrics, logs, and traces with Alloy, Mimir, Loki, Tempo, and Grafana",
+      "Synthetic checks, application-level dashboards, and alerts that monitor the observability stack",
+      "Read-only Hermes AI assistant with separate Grafana and Kubernetes MCP tools"
     ],
-    image: "/images/projects/mastodon-k8s.png",
+    image: "/images/projects/first-kubernetes-cluster.png",
     githubUrl: "https://github.com/Passw0rd404/mastodon-SRE",
     category: ["kubernetes", "devops"]
   },
