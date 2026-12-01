@@ -15,11 +15,11 @@ import {
 } from "@/components/animations";
 
 export function FeaturedProjects() {
-  // Get featured projects - prioritizing blockchain and AI projects
+  // Get featured cloud, Kubernetes, and observability projects.
   const featuredProjects = [
     projects.find(p => p.id === "mastodon-k8s"),
     projects.find(p => p.id === "mern-aws"),
-    projects.find(p => p.id === "hivebox")
+    projects.find(p => p.id === "train-ticket-aws"),
   ].filter(Boolean) as typeof projects;
 
   return (

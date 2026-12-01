@@ -33,6 +33,23 @@ export const projects: Project[] = [
     category: ["kubernetes", "devops"]
   },
   {
+    id: "train-ticket-aws",
+    title: "Train Ticket on AWS — GitOps Platform",
+    description: "A 44-microservice research benchmark running on EKS with Terraform, signed releases, canary rollouts, and Grafana Cloud observability.",
+    longDescription: "I turned the Train Ticket research benchmark into a GitOps-first AWS platform. Terraform provisions EKS and its supporting services; managed Argo CD deploys the applications, while signed images, Kyverno policies, Argo Rollouts, and Grafana Cloud help secure and observe releases.",
+    technologies: ["AWS", "EKS", "Terraform", "GitOps", "Argo CD", "Kyverno", "Observability"],
+    features: [
+      "Reusable Helm library chart and Argo CD ApplicationSet for 44 microservices",
+      "Cosign-signed images verified by Kyverno, with staged Argo Rollouts canaries",
+      "Scoped AWS Secrets Manager access delivered through External Secrets Operator and EKS Pod Identity",
+      "Cloudflare Tunnel and Pages, Karpenter autoscaling, and AWS-managed data services",
+      "Grafana Cloud metrics, logs, traces, frontend telemetry, and alerting"
+    ],
+    image: "/images/blog/train-ticket-aws/train-ticket-aws.png",
+    githubUrl: "https://github.com/Passw0rd404/train-ticket-aws",
+    category: ["cloud", "kubernetes", "devops"]
+  },
+  {
     id: "mern-aws",
     title: "MERN E-Commerce — AWS 3-Tier Architecture",
     description: "Production-grade AWS deployment with CloudFront, NLB, and Auto Scaling, built as code and monitored through Grafana Cloud.",
