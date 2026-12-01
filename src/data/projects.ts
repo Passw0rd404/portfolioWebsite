@@ -34,16 +34,15 @@ export const projects: Project[] = [
   },
   {
     id: "train-ticket-aws",
-    title: "Train Ticket on AWS — GitOps Platform",
-    description: "A 44-microservice research benchmark running on EKS with Terraform, signed releases, canary rollouts, and Grafana Cloud observability.",
+    title: "Train Ticket on AWS: GitOps, Signed Releases & Canary Rollouts",
+    description: "A 40+ microservice research benchmark run like a real product on EKS: Terraform-built infrastructure, signed images, and releases that have to earn their traffic.",
     longDescription: "I turned the Train Ticket research benchmark into a GitOps-first AWS platform. Terraform provisions EKS and its supporting services; managed Argo CD deploys the applications, while signed images, Kyverno policies, Argo Rollouts, and Grafana Cloud help secure and observe releases.",
     technologies: ["AWS", "EKS", "Terraform", "GitOps", "Argo CD", "Kyverno", "Observability"],
     features: [
-      "Reusable Helm library chart and Argo CD ApplicationSet for 44 microservices",
-      "Cosign-signed images verified by Kyverno, with staged Argo Rollouts canaries",
-      "Scoped AWS Secrets Manager access delivered through External Secrets Operator and EKS Pod Identity",
-      "Cloudflare Tunnel and Pages, Karpenter autoscaling, and AWS-managed data services",
-      "Grafana Cloud metrics, logs, traces, frontend telemetry, and alerting"
+      "Terraform and GitHub OIDC pipeline builds the VPC, EKS, RDS, and Amazon MQ, with no stored AWS keys",
+      "Cosign-signed images verified by Kyverno, then Argo Rollouts canaries gated on the 5xx error rate",
+      "One shared Helm chart and an Argo CD ApplicationSet deploy every service from a ~30-line values file",
+      "External Secrets with a scoped IAM role per secret type, unlocked by namespace labels"
     ],
     image: "/images/blog/train-ticket-aws/train-ticket-aws.png",
     githubUrl: "https://github.com/Passw0rd404/train-ticket-aws",
