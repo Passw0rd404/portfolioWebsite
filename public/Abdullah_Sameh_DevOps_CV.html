@@ -165,7 +165,7 @@
       .cert-link { font-size: 8px; }
       section, .project, .edu-row, .cert-row { break-inside: avoid; page-break-inside: avoid; }
       a { color: inherit; text-decoration: none; }
-      .page { zoom: 1.18; }
+      .page { zoom: 1.23; }
       .contacts { font-size: 9px; gap: 2px 12px; }
       .proj-link { font-size: 7.4px; }
       .role { font-size: 9.5px; }
@@ -192,7 +192,35 @@
 
   <section class="summary">
     <div class="sec-title">Summary</div>
-    <p>AWS Certified Solutions Architect and Computer Science student with hands-on DevOps experience building production-style platforms on Kubernetes and AWS: GitOps delivery with Argo CD, Terraform-managed infrastructure, signed-image supply-chain security, and connected observability (metrics, logs, traces). Built a 40+ microservice platform on EKS and a monitoring-focused Mastodon cluster. Focused on automation-first, secure, and maintainable architectures.</p>
+    <p>AWS Certified Solutions Architect and Computer Science student building Kubernetes and AWS platforms with GitOps, Terraform, signed-image supply-chain security, and connected observability. Seeking DevOps, Cloud, or SRE roles and internships.</p>
+  </section>
+
+  <section>
+    <div class="sec-title">Certifications</div>
+    <div class="cert-row">
+      <span class="cert-name">AWS Certified Solutions Architect – Associate</span>
+      <span class="cert-meta">Amazon Web Services
+        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-cloudcomputing-devops-ugcPost-7456233957702074368-vhk8" target="_blank" rel="noopener noreferrer">View credential ↗</a>
+      </span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-name">AWS Certified Cloud Practitioner</span>
+      <span class="cert-meta">Amazon Web Services
+        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-cloudcomputing-devops-ugcPost-7456233957702074368-vhk8" target="_blank" rel="noopener noreferrer">View credential ↗</a>
+      </span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-name">AWS DevOps — 90%</span>
+      <span class="cert-meta">Cloud Native Base Camp
+        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-devops-cloud-activity-7423716260628066304-7wOa" target="_blank">View credential ↗</a>
+      </span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-name">McKinsey Forward Program</span>
+      <span class="cert-meta">McKinsey &amp; Company
+        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_im-happy-to-share-that-ive-obtained-a-new-activity-7347939496702742528-uBTr" target="_blank">View credential ↗</a>
+      </span>
+    </div>
   </section>
 
   <section>
@@ -231,7 +259,8 @@
         <a class="proj-link" href="https://github.com/Passw0rd404/mastodon-SRE" target="_blank">github.com/Passw0rd404/mastodon-SRE</a>
       </div>
       <ul>
-        <li>My first Kubernetes cluster: a GitOps-managed <strong>Mastodon</strong> platform with <strong>Argo CD</strong> app-of-apps (ordered sync waves and health checks), <strong>Sealed Secrets</strong>, and <strong>Cloudflare Tunnel</strong> ingress through <strong>Traefik</strong> with no public cluster IP or LoadBalancer.</li>
+        <li>Built a GitOps-managed <strong>Mastodon</strong> platform with <strong>Argo CD</strong> app-of-apps (ordered sync waves and health checks), <strong>Sealed Secrets</strong>, and <strong>Cloudflare Tunnel</strong> ingress through <strong>Traefik</strong> with no public cluster IP or LoadBalancer.</li>
+        <li>Traced crash-looping <strong>Mimir, Loki, and Tempo</strong> to an expired shared Cloudflare R2 token, then added alerts for query failures, dropped logs, and object-storage errors.</li>
         <li>Self-hosted data layer: <strong>PostgreSQL via CloudNativePG</strong> (primary + replica, PgBouncer poolers), two <strong>Valkey/Redis HA</strong> clusters (non-evicting queue, LRU cache) behind HAProxy, and <strong>Elasticsearch via ECK</strong>, with <strong>Cloudflare R2</strong> for media and monitoring data.</li>
         <li>Self-hosted <strong>LGTM stack</strong> with <strong>Alloy</strong>: logs, metrics, and traces linked by trace ID, synthetic checks, business metrics, and 37 alert rules generated from one Python script and routed to Discord, plus a heartbeat that fires if Grafana itself dies.</li>
         <li><strong>Falco</strong> and <strong>Trivy</strong> for runtime and image security, and a <strong>read-only AI SRE assistant</strong> (Hermes with Grafana and Kubernetes <strong>MCP</strong> servers) limited by a Viewer token, get/list/watch RBAC, and disabled tools.</li>
@@ -260,16 +289,6 @@
       </ul>
     </div>
 
-    <div class="project">
-      <div class="proj-head">
-        <span class="proj-name">HealthAI Labs — AI-Powered Health Platform (Built from Scratch)</span>
-        <a class="proj-link" href="https://github.com/co-op-projects-to-boost-my-experience/HealthAI-Labs" target="_blank">github.com/co-op-projects-to-boost-my-experience/HealthAI-Labs</a>
-      </div>
-      <ul>
-        <li>Built an AI health application from scratch integrating LLM APIs, containerized with <strong>Docker Compose</strong>; practiced multi-service orchestration, environment variable management, and team collaboration with Git branching and pull requests.</li>
-      </ul>
-    </div>
-
   </section>
 
   <section>
@@ -280,34 +299,6 @@
         <div class="edu-sub">Minoufia University — Egypt &nbsp;·&nbsp; GPA: 3.0</div>
       </div>
       <div class="edu-date">Expected 2028</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-title">Certifications</div>
-    <div class="cert-row">
-      <span class="cert-name">AWS Certified Solutions Architect – Associate</span>
-      <span class="cert-meta">Amazon Web Services
-        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-cloudcomputing-devops-ugcPost-7456233957702074368-vhk8" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-      </span>
-    </div>
-    <div class="cert-row">
-      <span class="cert-name">AWS Certified Cloud Practitioner</span>
-      <span class="cert-meta">Amazon Web Services
-        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-cloudcomputing-devops-ugcPost-7456233957702074368-vhk8" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-      </span>
-    </div>
-    <div class="cert-row">
-      <span class="cert-name">AWS DevOps — 90%</span>
-      <span class="cert-meta">Cloud Native Base Camp
-        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_aws-devops-cloud-activity-7423716260628066304-7wOa" target="_blank">View credential ↗</a>
-      </span>
-    </div>
-    <div class="cert-row">
-      <span class="cert-name">McKinsey Forward Program</span>
-      <span class="cert-meta">McKinsey &amp; Company
-        <a class="cert-link" href="https://www.linkedin.com/posts/abdullah-sameh-0a3063366_im-happy-to-share-that-ive-obtained-a-new-activity-7347939496702742528-uBTr" target="_blank">View credential ↗</a>
-      </span>
     </div>
   </section>
 
