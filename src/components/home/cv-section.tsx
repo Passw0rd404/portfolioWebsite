@@ -19,8 +19,20 @@ function ScaledCv() {
     const iframe = frame.current;
     if (!container || !iframe) return;
 
+    const document = iframe.contentDocument;
+    if (!document) return;
+
+    let previewStyle = document.getElementById("cv-preview-style");
+    if (!previewStyle) {
+      previewStyle = document.createElement("style");
+      previewStyle.id = "cv-preview-style";
+      previewStyle.textContent =
+        "html, body { margin: 0 !important; background: transparent !important; } .page { margin: 0 auto !important; box-shadow: none !important; }";
+      document.head.append(previewStyle);
+    }
+
     const nextScale = Math.min(1, container.clientWidth / CV_WIDTH);
-    const nextHeight = iframe.contentDocument?.documentElement.scrollHeight ?? 1000;
+    const nextHeight = document.querySelector<HTMLElement>(".page")?.scrollHeight ?? 1000;
     setScale(nextScale);
     setFrameHeight(nextHeight);
     setHeight(nextHeight * nextScale);
