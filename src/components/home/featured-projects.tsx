@@ -18,8 +18,8 @@ export function FeaturedProjects() {
   // Get featured cloud, Kubernetes, and observability projects.
   const featuredProjects = [
     projects.find(p => p.id === "mastodon-k8s"),
-    projects.find(p => p.id === "mern-aws"),
     projects.find(p => p.id === "train-ticket-aws"),
+    projects.find(p => p.id === "mern-aws"),
   ].filter(Boolean) as typeof projects;
 
   return (

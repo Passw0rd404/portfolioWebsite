@@ -127,7 +127,7 @@ Want to use this as a template? Fork the repo, then replace the personal content
 | Profile photo | `public/images/abdullah.jpg` |
 | Education and certifications | `src/components/home/education-certs.tsx`, logos in `public/images/logos/` |
 | CV text on the page | `src/components/home/cv-section.tsx` |
-| Downloadable CV (PDF) | `public/final.pdf` |
+| CV preview (HTML) and downloadable CV (PDF) | `public/Abdullah_Sameh_DevOps_CV.html`, `public/Abdullah_Sameh_DevOps_CV.pdf` |
 | Social preview image | add `public/images/og-image.png` (1200 × 630 px) |
 | Browser tab icon | `src/app/icon.svg` |
 | Theme colors | CSS variables at the top of `src/app/globals.css` |

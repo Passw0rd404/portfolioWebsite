@@ -185,17 +185,19 @@
 
   <section class="summary">
     <div class="sec-title">Summary</div>
-    <p>Computer Science student with strong hands-on DevOps experience spanning Kubernetes orchestration, GitOps delivery, cloud infrastructure automation, and full-stack containerization. Built and deployed production-grade systems including a live federated social media platform on Kubernetes. Focused on cloud-agnostic, maintainable architectures and automation-first practices.</p>
+    <p>AWS Certified Solutions Architect and Computer Science student with hands-on DevOps experience building production-style platforms on Kubernetes and AWS: GitOps delivery with Argo CD, Terraform-managed infrastructure, signed-image supply-chain security, and connected observability (metrics, logs, traces). Built a 40+ microservice platform on EKS and a monitoring-focused Mastodon cluster. Focused on automation-first, secure, and maintainable architectures.</p>
   </section>
 
   <section>
     <div class="sec-title">Technical Skills</div>
     <div class="skills-grid">
-      <div class="sk"><span class="sk-cat">Cloud</span><span class="sk-val">AWS (EC2, S3, IAM, VPC, EKS, CloudFront, CodeDeploy)</span></div>
-      <div class="sk"><span class="sk-cat">Observability</span><span class="sk-val">LGTM (Grafana, Loki, Tempo, Mimir), Alloy, Prometheus, OpenTelemetry</span></div>
-      <div class="sk"><span class="sk-cat">Containers &amp; Orchestration</span><span class="sk-val">Docker, Kubernetes, Helm, Kustomize</span></div>
+      <div class="sk"><span class="sk-cat">Cloud</span><span class="sk-val">AWS (EKS, EC2, RDS, VPC, IAM, S3, CloudFront, CloudWatch, Secrets Manager, Amazon MQ, CodeDeploy)</span></div>
+      <div class="sk"><span class="sk-cat">Observability</span><span class="sk-val">LGTM (Grafana, Loki, Tempo, Mimir), Grafana Cloud, Alloy, Prometheus, OpenTelemetry</span></div>
+      <div class="sk"><span class="sk-cat">Containers &amp; K8s</span><span class="sk-val">Docker, Kubernetes, Helm, Kustomize, Karpenter</span></div>
       <div class="sk"><span class="sk-cat">IaC</span><span class="sk-val">Terraform, Packer</span></div>
-      <div class="sk"><span class="sk-cat">CI/CD &amp; GitOps</span><span class="sk-val">GitHub Actions, ArgoCD, CodeDeploy</span></div>
+      <div class="sk"><span class="sk-cat">CI/CD &amp; GitOps</span><span class="sk-val">GitHub Actions, Argo CD, Argo Rollouts, CodeDeploy</span></div>
+      <div class="sk"><span class="sk-cat">Security</span><span class="sk-val">Kyverno, Cosign, Trivy, Falco, Sealed Secrets, External Secrets</span></div>
+      <div class="sk"><span class="sk-cat">Networking &amp; Edge</span><span class="sk-val">Cloudflare (DNS, Tunnel, Pages &amp; Functions, R2, Zero Trust), Traefik, Gateway API</span></div>
       <div class="sk"><span class="sk-cat">Scripting</span><span class="sk-val">Bash, Python</span></div>
     </div>
   </section>
@@ -205,16 +207,27 @@
 
     <div class="project">
       <div class="proj-head">
-        <span class="proj-name">Mastodon — Production Kubernetes Deployment (Federated Social Media Platform)</span>
-        <a class="proj-link" href="https://github.com/Passw0rd404/mastodon-SRE" target="_blank">github.com/mastodon-SRE</a>
+        <span class="proj-name">Train Ticket on AWS — 40+ Microservices on EKS</span>
+        <a class="proj-link" href="https://github.com/Passw0rd404/train-ticket-aws" target="_blank">github.com/Passw0rd404/train-ticket-aws</a>
       </div>
       <ul>
-        <li>Building a Kubernetes deployment for a live federated social media platform (<strong>Mastodon</strong>), designed to run on <strong>any online/cloud cluster</strong> — AWS, Civo, or otherwise — with <strong>autoscaling</strong> across web, streaming, and Sidekiq, plus a companion <strong>fediscoverer</strong> service that scales the same way.</li>
-        <li>Self-hosted, highly-available data layer: <strong>PostgreSQL via CloudNativePG</strong> (primary + replica), <strong>Redis via DandyDeveloper's redis-ha chart</strong> (Sentinel + HAProxy) for cache and Sidekiq queues, and <strong>Elasticsearch via ECK</strong> — no managed DB, cache, or search service dependency.</li>
-        <li>Storage relies on whatever CSI the target cluster provides, and ingress is handled by <strong>Traefik</strong> — keeping the entire repo portable across cloud providers rather than tied to any one vendor's tooling.</li>
-        <li>Cost-optimized node architecture: stateless app tier on <strong>Spot instances</strong>; stateful data services (PostgreSQL, Redis, Elasticsearch) on <strong>On-Demand nodes</strong>.</li>
-        <li>Full observability via a self-hosted <strong>LGTM stack</strong> (Grafana, Loki, Tempo, Mimir/Prometheus) running on the cluster, using <strong>Cloudflare R2</strong> for object storage for Mastodon media and LGTM monitoring data, plus a basic <strong>ChatOps</strong> setup for day-to-day operational tasks and alerts.</li>
-        <li>Two independent CI/CD pipelines via <strong>GitHub Actions</strong> — one for the app, one for infrastructure — both synced through <strong>ArgoCD</strong> GitOps, with TLS via cert-manager and secrets via Sealed Secrets.</li>
+        <li>Took the <strong>Train Ticket</strong> research benchmark (Fudan University; Java, Python, Go, Node) and ran it like a real product on <strong>AWS EKS</strong>. <strong>Terraform</strong> builds the VPC, EKS, RDS MySQL, Amazon MQ, and Cloudflare Tunnel + Pages; GitHub Actions authenticates to AWS with <strong>OIDC</strong>, with no stored keys.</li>
+        <li><strong>Argo CD</strong> GitOps: an ApplicationSet creates one app per service from a shared <strong>Helm</strong> library chart (~30-line values file per service). <strong>Karpenter</strong> scales nodes, and <strong>Argo Rollouts</strong> canaries are gated on the 5xx error rate through <strong>Gateway API</strong> and <strong>Traefik</strong>.</li>
+        <li>Supply-chain security: images are scanned with <strong>Trivy</strong>, signed with <strong>Cosign</strong> (SBOM and provenance), and <strong>Kyverno</strong> admits only images signed by the build workflow, while enforcing pod security, non-root defaults, and default-deny network policy.</li>
+        <li>Secrets through <strong>External Secrets</strong> and AWS Secrets Manager, with a scoped IAM role per secret type unlocked by namespace labels. Observability with <strong>Alloy</strong>, <strong>Grafana Cloud</strong>, OpenTelemetry traces, and <strong>CloudWatch</strong> alarms.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="proj-head">
+        <span class="proj-name">Mastodon on Kubernetes — Observability &amp; Read-Only AI</span>
+        <a class="proj-link" href="https://github.com/Passw0rd404/mastodon-SRE" target="_blank">github.com/Passw0rd404/mastodon-SRE</a>
+      </div>
+      <ul>
+        <li>My first Kubernetes cluster: a GitOps-managed <strong>Mastodon</strong> platform with <strong>Argo CD</strong> app-of-apps (ordered sync waves and health checks), <strong>Sealed Secrets</strong>, and <strong>Cloudflare Tunnel</strong> ingress through <strong>Traefik</strong> with no public cluster IP or LoadBalancer.</li>
+        <li>Self-hosted data layer: <strong>PostgreSQL via CloudNativePG</strong> (primary + replica, PgBouncer poolers), two <strong>Valkey/Redis HA</strong> clusters (non-evicting queue, LRU cache) behind HAProxy, and <strong>Elasticsearch via ECK</strong>, with <strong>Cloudflare R2</strong> for media and monitoring data.</li>
+        <li>Self-hosted <strong>LGTM stack</strong> with <strong>Alloy</strong>: logs, metrics, and traces linked by trace ID, synthetic checks, business metrics, and 37 alert rules generated from one Python script and routed to Discord, plus a heartbeat that fires if Grafana itself dies.</li>
+        <li><strong>Falco</strong> and <strong>Trivy</strong> for runtime and image security, and a <strong>read-only AI SRE assistant</strong> (Hermes with Grafana and Kubernetes <strong>MCP</strong> servers) limited by a Viewer token, get/list/watch RBAC, and disabled tools.</li>
       </ul>
     </div>
 
@@ -226,8 +239,7 @@
       <ul>
         <li>Deployed a full-stack MERN app on AWS using a 3-tier architecture: <strong>CloudFront → NLB → EC2 Auto Scaling Group</strong> in a private subnet, with <strong>ElastiCache</strong> and <strong>MongoDB Atlas</strong> via PrivateLink.</li>
         <li>Two separate pipelines: frontend via S3 + CloudFront invalidation; backend deployed in-place one instance at a time using <strong>AWS CodeDeploy</strong>. Infrastructure provisioned with <strong>Terraform</strong>, AMIs baked with <strong>Packer</strong>.</li>
-        <li>Integrated <strong>Grafana Cloud</strong> over <strong>AWS PrivateLink</strong>: Grafana Cloud collects AWS metrics through its CloudWatch data-source integration, while <strong>Grafana Alloy</strong> on each EC2 instance forwards telemetry through the private connection.</li>
-        <li>Managed <strong>MongoDB Atlas with Terraform</strong>, authenticating Terraform with a standard MongoDB Atlas API token; monitored database health using the <strong>Atlas monitoring dashboard</strong>. Secured AWS deployment authentication with OIDC and added IaC scanning (TFLint, Terrascan, Checkov) and code-quality gates (ESLint, Semgrep, OpenSSF Scorecard).</li>
+        <li>Integrated <strong>Grafana Cloud</strong> over <strong>AWS PrivateLink</strong> (CloudWatch data source plus <strong>Grafana Alloy</strong> on each EC2 instance); managed <strong>MongoDB Atlas with Terraform</strong>; secured AWS access with OIDC and added IaC scanning (TFLint, Terrascan, Checkov) and code-quality gates (ESLint, Semgrep, OpenSSF Scorecard).</li>
       </ul>
     </div>
 
@@ -237,8 +249,7 @@
         <a class="proj-link" href="https://github.com/Passw0rd404/HiveBox" target="_blank">github.com/Passw0rd404/HiveBox</a>
       </div>
       <ul>
-        <li>Wrote a <strong>FastAPI</strong> application from scratch aggregating real-time temperature data from global IoT sensors (OpenSenseMap API); containerized and deployed locally on <strong>kind</strong>.</li>
-        <li>Integrated <strong>Valkey</strong> caching, Prometheus metrics, and a Grafana dashboard — full local observability stack without any cloud dependency.</li>
+        <li>Final project of the <strong>Dynamic DevOps Roadmap</strong> (devopsroadmap.io): wrote a <strong>FastAPI</strong> application from scratch aggregating real-time temperature data from global IoT sensors (OpenSenseMap API); containerized and deployed locally on <strong>kind</strong>, with <strong>Valkey</strong> caching, Prometheus metrics, and a Grafana dashboard.</li>
       </ul>
     </div>
 
@@ -248,8 +259,7 @@
         <a class="proj-link" href="https://github.com/co-op-projects-to-boost-my-experience/HealthAI-Labs" target="_blank">github.com/co-op-projects/HealthAI-Labs</a>
       </div>
       <ul>
-        <li>Built an AI health application from scratch integrating LLM APIs; containerized with <strong>Docker Compose</strong> — first experience shipping an AI-integrated service end to end.</li>
-        <li>Practiced multi-service orchestration, environment variable management, and team collaboration with Git branching and pull request workflows.</li>
+        <li>Built an AI health application from scratch integrating LLM APIs, containerized with <strong>Docker Compose</strong>; practiced multi-service orchestration, environment variable management, and team collaboration with Git branching and pull requests.</li>
       </ul>
     </div>
 

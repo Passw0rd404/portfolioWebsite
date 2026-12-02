@@ -27,7 +27,7 @@ const channels = [
   { icon: Mail, label: "Email", value: SITE_CONFIG.links.email, href: `mailto:${SITE_CONFIG.links.email}` },
   { icon: Linkedin, label: "LinkedIn", value: "abdullah-sameh", href: SITE_CONFIG.links.linkedin },
   { icon: Github, label: "GitHub", value: "Passw0rd404", href: SITE_CONFIG.links.github },
-  { icon: FileText, label: "Resume", value: "Download my CV (PDF)", href: `${base}/final.pdf` },
+  { icon: FileText, label: "Resume", value: "Download my CV (PDF)", href: `${base}/Abdullah_Sameh_DevOps_CV.pdf` },
 ];
 
 export function Contact() {
