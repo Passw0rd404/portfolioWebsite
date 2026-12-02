@@ -162,6 +162,6 @@ The code is released under the [MIT License](LICENSE). The personal content (nam
 **Abdullah Sameh** — DevOps Engineer, open to internships, full-time roles, and freelance work.
 
 - Website: [abdullahsameh.tech](https://abdullahsameh.tech)
-- LinkedIn: [abdullah-sameh](https://linkedin.com/in/abdullah-sameh-0a3063366)
+- LinkedIn: [abdullah-sameh-devops](https://www.linkedin.com/in/abdullah-sameh-devops/)
 - GitHub: [Passw0rd404](https://github.com/Passw0rd404)
 - Contact: [abdullahsameh.tech/contact](https://abdullahsameh.tech/contact)

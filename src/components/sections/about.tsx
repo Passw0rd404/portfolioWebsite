@@ -38,25 +38,36 @@ export function About() {
           <div className="space-y-4">
             <p className="text-lg leading-relaxed">
               Hi! I&apos;m Abdullah Sameh, a DevOps engineer and Computer Science student at
-              Minoufia University in Egypt. I like turning fragile, manual setups into automated
-              systems that anyone can run, repeat, and fix.
+              Minoufia University in Egypt. I like building systems that anyone can run, repeat,
+              and fix.
             </p>
             <p className="text-lg leading-relaxed">
-              My projects are my experience. I deployed Mastodon, a federated social network, on
-              Kubernetes with autoscaling, a highly available self-hosted data layer, and GitOps
-              through ArgoCD. I also built a 3-tier AWS architecture for a MERN e-commerce app with
-              Terraform, Packer, and CodeDeploy, and wired up Grafana Cloud over AWS PrivateLink
-              for monitoring.
+              My projects are my experience:
+            </p>
+            <ul className="space-y-3 text-lg leading-relaxed list-disc pl-6">
+              <li>
+                <strong>Train Ticket on AWS:</strong> I run a 40+ microservice benchmark on EKS
+                like a real product, with Terraform, Argo CD GitOps, Karpenter, canary releases
+                through Argo Rollouts, and signed images enforced by Kyverno.
+              </li>
+              <li>
+                <strong>Mastodon on Kubernetes:</strong> My first cluster, with a highly available
+                self-hosted data layer, a full LGTM observability stack, and a read-only AI SRE
+                assistant.
+              </li>
+              <li>
+                <strong>3-tier MERN e-commerce on AWS:</strong> Built with Terraform, Packer, and
+                CodeDeploy, and monitored with Grafana Cloud over AWS PrivateLink.
+              </li>
+            </ul>
+            <p className="text-lg leading-relaxed">
+              I hold the AWS Certified Solutions Architect – Associate and Cloud Practitioner
+              certifications. I care about automation first, secure defaults, and observability
+              that explains why something broke.
             </p>
             <p className="text-lg leading-relaxed">
-              I&apos;m comfortable with the full Grafana LGTM stack (Loki, Grafana, Tempo, Mimir),
-              I hold the AWS Solutions Architect Associate and Cloud Practitioner certifications,
-              and I focus on cloud-agnostic, maintainable infrastructure with an automation-first
-              mindset.
-            </p>
-            <p className="text-lg leading-relaxed">
-              I&apos;m open to internships and full-time roles (remote, hybrid, or on-site), and I
-              also take freelance work. You can reach me through the{" "}
+              I&apos;m open to DevOps, Cloud, and SRE roles and internships (remote, hybrid, or
+              on-site), and I also take freelance work. You can reach me through the{" "}
               <Link href="/contact" className="text-primary underline underline-offset-4">
                 contact page
               </Link>

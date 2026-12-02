@@ -15,8 +15,11 @@ export const skillsData: SkillCategory[] = [
   {
     title: "Cloud",
     icon: "☁️",
-    note: "EC2 · S3 · IAM · VPC · EKS · CloudFront · CodeDeploy",
-    skills: [{ name: "AWS", icon: "/images/skills/aws.svg" }]
+    note: "AWS (EC2 · S3 · IAM · VPC · EKS · CloudFront · CodeDeploy) · Cloudflare",
+    skills: [
+      { name: "AWS", icon: "/images/skills/aws.svg" },
+      { name: "Cloudflare", icon: "cloudflare/cloudflare-original.svg" }
+    ]
   },
   {
     title: "Containers & Orchestration",
@@ -24,8 +27,7 @@ export const skillsData: SkillCategory[] = [
     skills: [
       { name: "Docker", icon: "docker/docker-original.svg" },
       { name: "Kubernetes", icon: "kubernetes/kubernetes-original.svg" },
-      { name: "Helm", icon: "helm/helm-original.svg" },
-      { name: "Kustomize", icon: "/images/skills/kustomize.svg" }
+      { name: "Helm", icon: "helm/helm-original.svg" }
     ]
   },
   {

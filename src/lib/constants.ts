@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   links: {
     email: "abdullah.sameh40404@gmail.com",
     github: "https://github.com/Passw0rd404",
-    linkedin: "https://linkedin.com/in/abdullah-sameh-0a3063366"
+    linkedin: "https://www.linkedin.com/in/abdullah-sameh-devops/"
   }
 };
 
